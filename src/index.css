@@ -1,0 +1,841 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #f4f4f4;
+  background: #080808;
+  font-synthesis: none;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #080808;
+}
+
+button, textarea, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.eyebrow,
+.status,
+label,
+.topbar span,
+.account span,
+.active-role span,
+.history-head,
+.message-label,
+.empty span,
+.loader-block,
+.thinking,
+.app-error {
+  font-family: "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 11px;
+  color: #777;
+}
+
+/* ============================================================
+   LIVE INDICATOR DOT
+   ============================================================ */
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: blink 1.3s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.18; }
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.primary,
+.ghost,
+.icon-button {
+  border-radius: 2px;
+  padding: 13px 17px;
+  font: 700 11px "Courier New", monospace;
+  letter-spacing: 0.12em;
+}
+
+.primary {
+  background: #fff;
+  color: #080808;
+  border: 1px solid #fff;
+}
+
+.primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ghost,
+.icon-button {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+.full {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* ============================================================
+   AUTH SCREEN
+   ============================================================ */
+.auth-shell,
+.full-loader {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.auth-card {
+  width: min(100%, 400px);
+  border: 1px solid #1e1e1e;
+  background: #111;
+  padding: 34px;
+  box-sizing: border-box;
+  border-radius: 4px;
+}
+
+.auth-card h1 {
+  font-size: 42px;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  margin: 18px 0;
+  font-weight: 900;
+}
+
+.intro {
+  color: #888;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 28px 0 22px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.auth-tabs button {
+  background: none;
+  border: 0;
+  color: #555;
+  padding: 12px;
+  font: 700 11px "Courier New", monospace;
+  letter-spacing: 0.14em;
+}
+
+.auth-tabs button.active {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #888;
+}
+
+input,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #080808;
+  border: 1px solid #292929;
+  color: #fff;
+  border-radius: 2px;
+  padding: 13px;
+  margin-top: 8px;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #aaa;
+}
+
+.form-error {
+  color: #d97070 !important;
+  font: 11px "Courier New", monospace;
+  line-height: 1.5;
+}
+
+.form-notice {
+  color: #aaa;
+  font: 11px "Courier New", monospace;
+  line-height: 1.5;
+}
+
+.status {
+  border-top: 1px solid #222;
+  margin-top: 26px;
+  padding-top: 20px;
+}
+
+/* ============================================================
+   APP SHELL — SIDEBAR + MAIN LAYOUT
+   ============================================================ */
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 280px;
+  background: #0c0c0c;
+  border-right: 1px solid #1e1e1e;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.brand,
+.account,
+.active-role {
+  padding: 25px;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.brand-mark {
+  font-size: 32px;
+  font-weight: 900;
+  margin-top: 12px;
+  letter-spacing: -0.06em;
+}
+
+.account strong,
+.active-role strong {
+  display: block;
+  font-size: 13px;
+  margin: 9px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #777;
+  font: 10px "Courier New", monospace;
+}
+
+.active-role .ghost {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.history-head {
+  padding: 20px 18px 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sessions {
+  overflow: auto;
+}
+
+/* ============================================================
+   SESSION LIST ROWS
+   ============================================================ */
+.session-row {
+  display: flex;
+  border-top: 1px solid #171717;
+}
+
+.session-row.selected {
+  background: #151515;
+  border-left: 2px solid #fff;
+}
+
+.session-main {
+  flex: 1;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: #ddd;
+  padding: 15px 4px 15px 18px;
+  min-width: 0;
+}
+
+.session-main strong,
+.session-main span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.session-main strong {
+  font-size: 12px;
+}
+
+.session-main span {
+  font: 9px "Courier New", monospace;
+  letter-spacing: 0.1em;
+  color: #5f5f5f;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.delete {
+  border: 0;
+  background: none;
+  color: #555;
+  padding: 10px;
+}
+
+.delete:hover {
+  color: #fff;
+}
+
+/* ============================================================
+   CHAT MAIN AREA
+   ============================================================ */
+.chat-main {
+  grid-column: 2;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: 100vh;
+}
+
+.topbar {
+  height: 82px;
+  padding: 0 30px;
+  border-bottom: 1px solid #1e1e1e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0b0b0b;
+}
+
+.topbar h2 {
+  font-size: 18px;
+  margin: 5px 0 0;
+  font-weight: 900;
+}
+
+.voice-toggle {
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  color: #777;
+  border-radius: 2px;
+  padding: 11px 13px;
+  font: 10px "Courier New", monospace;
+  letter-spacing: 0.12em;
+}
+
+.voice-toggle.on {
+  color: #fff;
+}
+
+/* ============================================================
+   MESSAGE LIST
+   ============================================================ */
+.message-list {
+  overflow-y: auto;
+  padding: 26px max(24px, calc((100% - 850px) / 2));
+  min-height: 0;
+}
+
+.message-wrap {
+  margin-bottom: 18px;
+}
+
+.message-card,
+.correction-card {
+  border: 1px solid #1e1e1e;
+  background: #111;
+  border-radius: 3px;
+  padding: 20px 22px;
+}
+
+.message-card.user {
+  background: #0d0d0d;
+}
+
+.message-card p,
+.correction-card p {
+  white-space: pre-wrap;
+  line-height: 1.68;
+  margin: 13px 0 4px;
+  font-size: 15px;
+  color: #ddd;
+}
+
+.message-card time {
+  display: block;
+  text-align: right;
+  font: 9px "Courier New", monospace;
+  color: #494949;
+}
+
+/* Correction cards — yellow-tinted */
+.correction-card {
+  margin-top: 6px;
+  background: #0d0c09;
+  border-color: #342d1b;
+}
+
+.correction-card > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.correction-card span {
+  font: 11px "Courier New", monospace;
+  letter-spacing: 0.14em;
+  color: #b89545;
+}
+
+.correction-card button {
+  background: none;
+  border: 0;
+  color: #655b45;
+  font: 9px "Courier New", monospace;
+}
+
+.correction-card p {
+  color: #c7b88f;
+  font-size: 13px;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.empty {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.empty h2 {
+  font-size: 48px;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  margin: 15px 0;
+  font-weight: 900;
+}
+
+.empty p {
+  color: #666;
+  max-width: 430px;
+  line-height: 1.6;
+}
+
+.empty .primary {
+  margin-top: 18px;
+}
+
+/* ============================================================
+   PAGINATION — LOAD EARLIER BUTTON
+   ============================================================ */
+.load-earlier {
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  color: #666;
+  font: 10px "Courier New", monospace;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.load-earlier:hover:not(:disabled) {
+  color: #fff;
+  border-color: #555;
+}
+
+.load-earlier:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   COMPOSER (INPUT BAR)
+   ============================================================ */
+.composer {
+  border-top: 1px solid #1e1e1e;
+  background: #0b0b0b;
+  padding: 16px 22px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+}
+
+.composer textarea {
+  margin: 0;
+  resize: none;
+  min-height: 48px;
+  max-height: 110px;
+}
+
+.mic {
+  width: 60px;
+  background: transparent;
+  border: 1px solid #444;
+  color: #fff;
+  border-radius: 2px;
+  font: 10px "Courier New", monospace;
+}
+
+/* Mic button — visual states */
+.mic.recording {
+  background: #fff;
+  color: #000;
+  animation: blink 0.8s infinite;
+}
+
+/* Mic button — browser doesn't support speech recognition */
+.mic:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  color: #555;
+  border-color: #2a2a2a;
+}
+
+.send {
+  min-width: 92px;
+}
+
+/* ============================================================
+   ERROR BANNER
+   ============================================================ */
+.app-error {
+  position: fixed;
+  left: 300px;
+  bottom: 90px;
+  background: #1a0e0e;
+  border: 1px solid #4a2222;
+  color: #d97070;
+  padding: 10px;
+  z-index: 5;
+}
+
+.app-error button {
+  background: none;
+  border: 0;
+  color: #fff;
+}
+
+/* ============================================================
+   SPINNER / LOADER
+   ============================================================ */
+.spinner {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #555;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loader-block,
+.thinking {
+  padding: 25px;
+  border: 1px solid #1e1e1e;
+}
+
+.mini-loader {
+  padding: 20px;
+  font: 10px "Courier New", monospace;
+  color: #666;
+}
+
+.full-loader {
+  font: 11px "Courier New", monospace;
+  letter-spacing: 0.15em;
+  color: #777;
+}
+
+/* ============================================================
+   ROLE PICKER OVERLAY
+   ============================================================ */
+.role-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 8, 8, 0.98);
+  z-index: 20;
+  overflow: auto;
+  padding: 50px max(25px, calc((100vw - 1100px) / 2));
+  box-sizing: border-box;
+}
+
+.role-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+
+.role-head h2 {
+  font-size: 46px;
+  line-height: 1;
+  margin: 12px 0;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.role-card {
+  min-height: 190px;
+  text-align: left;
+  background: #111;
+  border: 1px solid #222;
+  color: #fff;
+  border-radius: 3px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.role-card:hover {
+  border-color: #fff;
+  background: #151515;
+}
+
+.role-card strong {
+  font-size: 18px;
+}
+
+.role-card span {
+  font: 10px/1.55 "Courier New", monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #777;
+  margin-top: 13px;
+}
+
+.role-card b {
+  margin-top: auto;
+  font: 10px "Courier New", monospace;
+  letter-spacing: 0.1em;
+}
+
+/* ============================================================
+   CUSTOM ROLE PANEL
+   ============================================================ */
+.custom-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 22;
+  background: #080808;
+  display: grid;
+  place-content: center;
+  padding: 25px;
+}
+
+.custom-panel label {
+  width: min(620px, calc(100vw - 50px));
+}
+
+.custom-panel textarea {
+  height: 180px;
+  resize: none;
+}
+
+.custom-panel > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET (≤ 850px)
+   ============================================================ */
+@media (max-width: 850px) {
+  .app-shell {
+    display: block;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: 0;
+  }
+
+  .brand {
+    padding: 18px;
+  }
+
+  .brand-mark {
+    display: none;
+  }
+
+  .account {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: 0;
+    padding: 10px;
+    text-align: right;
+    max-width: 180px;
+  }
+
+  .account span,
+  .account strong {
+    font-size: 9px;
+  }
+
+  .active-role {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .active-role span {
+    display: none;
+  }
+
+  .active-role strong {
+    margin: 0;
+    flex: 1;
+  }
+
+  .active-role .ghost {
+    width: auto;
+    margin: 0;
+  }
+
+  .history-head,
+  .sessions {
+    display: none;
+  }
+
+  .chat-main {
+    grid-column: auto;
+    max-height: none;
+    height: calc(100vh - 133px);
+    min-height: 550px;
+  }
+
+  .topbar {
+    height: 65px;
+    padding: 0 16px;
+  }
+
+  .topbar span {
+    display: none;
+  }
+
+  .message-list {
+    padding: 16px;
+  }
+
+  .composer {
+    padding: 10px;
+    grid-template-columns: 1fr 55px;
+  }
+
+  .composer .send {
+    grid-column: 1 / 3;
+    height: 42px;
+  }
+
+  .role-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .role-head h2 {
+    font-size: 34px;
+  }
+
+  .empty h2 {
+    font-size: 38px;
+  }
+
+  .app-error {
+    left: 10px;
+    right: 10px;
+    bottom: 115px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE (≤ 520px)
+   ============================================================ */
+@media (max-width: 520px) {
+  .role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .role-overlay {
+    padding: 25px 15px;
+  }
+
+  .role-head {
+    position: sticky;
+    top: 0;
+    background: #080808;
+    padding: 10px 0;
+    z-index: 2;
+  }
+
+  .role-head h2 {
+    font-size: 28px;
+  }
+
+  .role-card {
+    min-height: 140px;
+  }
+
+  .auth-card {
+    padding: 26px 20px;
+  }
+
+  .auth-card h1 {
+    font-size: 36px;
+  }
+
+  .message-card,
+  .correction-card {
+    padding: 16px;
+  }
+}
